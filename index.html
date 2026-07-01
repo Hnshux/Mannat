@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MANNAT Premium Dry Fruits – Official Product Catalogue">
+<title>MANNAT – Premium Dry Fruits Catalogue</title>
+<style>
+/* ===========================
+   FONTS (system stack)
+   =========================== */
+:root {
+  --gold: #D4AF37;
+  --gold-light: #e8cc6a;
+  --gold-dark: #a88920;
+  --black: #0F0F0F;
+  --dark: #1a1a1a;
+  --dark2: #2a2a2a;
+  --white: #FFFFFF;
+  --off-white: #faf9f6;
+  --grey-light: #f4f3f0;
+  --grey: #888;
+  --grey-dark: #444;
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-md: 0 6px 32px rgba(0,0,0,0.11);
+  --shadow-lg: 0 16px 56px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: var(--font-size); }
+
+body {
+  font-family: var(--font-body);
+  background: var(--off-white);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body.dark-mode {
+  --off-white: #111;
+  --grey-light: #1e1e1e;
+  --white: #1a1a1a;
+  --dark: #e8e0cc;
+  --dark2: #c0b090;
+  --grey: #999;
+  --grey-dark: #bbb;
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md: 0 6px 32px rgba(0,0,0,0.5);
+}
+
+/* ===========================
+   UTILITY
+   =========================== */
+.hidden { display: none !important; }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 16px; }
+
+/* ===========================
+   SCROLLBAR
+   =========================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--grey-light); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ===========================
+   TOP ANNOUNCEMENT BAR
+   =========================== */
+#announcement-bar {
+  background: var(--black);
+  color: var(--gold);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  font-family: var(--font-display);
+}
+
+/* ===========================
+   NAVIGATION
+   =========================== */
+#main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(15,15,15,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,175,55,0.25);
+  padding: 0 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: color var(--transition);
+  cursor: pointer;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid rgba(212,175,55,0.4);
+  color: var(--gold);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.nav-btn.active, .nav-btn.edit-active {
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+}
+
+#search-input-nav {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(212,175,55,0.3);
+  color: #eee;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  outline: none;
+  width: 180px;
+  transition: all var(--transition);
+}
+
+#search-input-nav::placeholder { color: #777; }
+#search-input-nav:focus { border-color: var(--gold); width: 220px; }
+
+#hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+
+#hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+@media (max-width: 820px) {
+  .nav-links { display: none; }
+  #hamburger { display: flex; }
+  #search-input-nav { width: 130px; }
+  #search-input-nav:focus { width: 150px; }
+}
+
+@media (max-width: 550px) {
+  .nav-logo { font-size: 1rem; letter-spacing: 2px; }
+  #search-input-nav { display: none; }
+}
+
+/* Mobile menu */
+#mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0;
+  background: rgba(10,10,10,0.98);
+  z-index: 890;
+  padding: 20px;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  flex-direction: column;
+  gap: 4px;
+}
+
+#mobile-menu.open { display: flex; }
+
+#mobile-menu a {
+  color: #ccc;
+  text-decoration: none;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+#mobile-menu a:hover { background: rgba(212,175,55,0.1); color: var(--gold); }
+
+/* ===========================
+   PAGES
+   =========================== */
+.page { display: none; min-height: calc(100vh - 64px); }
+.page.active { display: block; }
+
+/* ===========================
+   HOME – HERO
+   =========================== */
+#hero {
+  background: var(--black);
+  padding: 80px 5vw 70px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212,175,55,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#hero-logo-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  cursor: pointer;
+  position: relative;
+}
+
+#hero-logo-img {
+  max-width: 200px;
+  max-height: 120px;
+  object-fit: contain;
+  display: none;
+}
+
+#hero-logo-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(212,175,55,0.3);
+}
+
+#hero-tagline {
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  color: rgba(212,175,55,0.7);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  margin-top: 6px;
+}
+
+#hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: rgba(255,255,255,0.55);
+  font-style: italic;
+  margin-bottom: 36px;
+  letter-spacing: 0.5px;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 36px;
+}
+
+.hero-upload-hint {
+  font-size: 0.72rem;
+  color: rgba(212,175,55,0.35);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+#logo-upload-input { display: none; }
+
+/* ===========================
+   SEARCH RESULTS BANNER
+   =========================== */
+#search-results-page {
+  padding: 60px 5vw 80px;
+}
+
+#search-results-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+#search-results-count {
+  font-size: 0.85rem;
+  color: var(--grey);
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
+
+/* ===========================
+   CATEGORY FILTER BAR
+   =========================== */
+#filter-bar {
+  background: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 14px 5vw;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 64px;
+  z-index: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+  white-space: nowrap;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: var(--grey-light);
+  border: 1px solid rgba(0,0,0,0.08);
+  color: var(--grey-dark);
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.chip:hover { border-color: var(--gold); color: var(--gold-dark); }
+.chip.active { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 600; }
+
+.alpha-filter {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.alpha-btn {
+  background: transparent;
+  border: none;
+  color: var(--grey);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 3px;
+  transition: color var(--transition);
+}
+.alpha-btn:hover { color: var(--gold-dark); }
+.alpha-btn.active { color: var(--gold); font-weight: 700; }
+
+/* ===========================
+   CATALOGUE SECTION
+   =========================== */
+#categories-page {
+  padding: 60px 5vw 100px;
+}
+
+.section-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--grey);
+  margin-bottom: 48px;
+  max-width: 560px;
+}
+
+/* Category Grid */
+#categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 28px;
+}
+
+#categories-grid.list-layout {
+  grid-template-columns: 1fr;
+}
+
+/* Category Card */
+.category-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+  position: relative;
+}
+
+.category-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.category-card-header {
+  background: var(--black);
+  padding: 0;
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.category-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+  transition: transform 0.5s ease, opacity 0.3s;
+}
+
+.category-card:hover .category-card-img {
+  transform: scale(1.04);
+  opacity: 0.75;
+}
+
+.category-card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  font-size: 3.5rem;
+}
+
+.category-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 18px 20px;
+}
+
+.category-card-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.category-card-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--white);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.category-card-count {
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.3);
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+/* Image upload overlay (edit mode) */
+.img-upload-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 5;
+}
+
+.edit-mode .category-card-header:hover .img-upload-overlay { display: flex; }
+
+.img-upload-overlay button {
+  background: rgba(212,175,55,0.9);
+  color: var(--black);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+.img-upload-overlay button:hover { background: var(--gold); }
+
+/* Category body – subcategories */
+.category-card-body {
+  padding: 20px;
+}
+
+.subcategory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subcategory-item {
+  background: var(--grey-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: border-color var(--transition);
+}
+
+body.dark-mode .subcategory-item { background: #232323; border-color: rgba(255,255,255,0.06); }
+
+.subcategory-item:hover { border-color: rgba(212,175,55,0.3); }
+
+.subcategory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.subcategory-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dark);
+  letter-spacing: 0.5px;
+}
+
+.subcategory-toggle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(212,175,55,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--gold-dark);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.subcategory-item.open .subcategory-toggle { transform: rotate(180deg); }
+
+.product-list {
+  padding: 0 16px 14px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  animation: fadeSlideIn 0.22s ease;
+}
+
+.subcategory-item.open .product-list { display: flex; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: padding var(--transition);
+  position: relative;
+}
+
+.product-item:last-child { border-bottom: none; }
+
+.product-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.product-name {
+  font-size: 0.83rem;
+  color: var(--grey-dark);
+  flex: 1;
+}
+
+/* ===========================
+   EDIT MODE CONTROLS
+   =========================== */
+.edit-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--grey);
+  transition: all var(--transition);
+  line-height: 1;
+}
+
+.edit-btn:hover { background: rgba(212,175,55,0.15); color: var(--gold-dark); }
+.edit-btn.del { color: #c44; }
+.edit-btn.del:hover { background: rgba(200,50,50,0.12); color: #e44; }
+
+.edit-controls {
+  display: none;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.edit-mode .edit-controls { display: flex; }
+.edit-mode .product-name[contenteditable] { border-bottom: 1px dashed rgba(212,175,55,0.4); outline: none; min-width: 60px; }
+.edit-mode .subcategory-name[contenteditable] { border-bottom: 1px dashed rgba(212,175,55,0.4); outline: none; }
+.edit-mode .category-card-name[contenteditable] { border-bottom: 1px dashed rgba(255,255,255,0.4); outline: none; }
+
+[contenteditable]:focus { outline: 2px solid rgba(212,175,55,0.5); border-radius: 3px; padding: 1px 4px; }
+
+.add-btn {
+  display: none;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed rgba(212,175,55,0.4);
+  color: var(--gold-dark);
+  padding: 7px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all var(--transition);
+  margin-top: 8px;
+}
+
+.add-btn:hover { background: rgba(212,175,55,0.1); border-color: var(--gold); }
+.edit-mode .add-btn { display: block; }
+
+.add-category-wrap { margin-top: 28px; text-align: center; }
+
+/* Drag handle */
+.drag-handle {
+  display: none;
+  cursor: grab;
+  color: var(--grey);
+  font-size: 1rem;
+  padding: 0 4px;
+  line-height: 1;
+}
+.edit-mode .drag-handle { display: inline-block; }
+
+/* ===========================
+   ABOUT PAGE
+   =========================== */
+#about-page {
+  padding: 80px 5vw 100px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.about-gold-line {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+
+#about-content {
+  font-size: 1rem;
+  color: var(--grey-dark);
+  line-height: 1.9;
+}
+
+#about-content p { margin-bottom: 20px; }
+
+/* ===========================
+   CONTACT PAGE
+   =========================== */
+#contact-page {
+  padding: 80px 5vw 100px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-card-icon { font-size: 1.6rem; }
+.contact-card-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); }
+.contact-card-value { font-size: 0.95rem; color: var(--dark); line-height: 1.5; }
+.contact-card-value a { color: var(--gold-dark); text-decoration: none; }
+.contact-card-value a:hover { color: var(--gold); text-decoration: underline; }
+.contact-card-value[contenteditable] { outline: none; border-bottom: 1px dashed transparent; transition: border-color var(--transition); }
+.edit-mode .contact-card-value[contenteditable] { border-bottom-color: rgba(212,175,55,0.5); }
+
+/* ===========================
+   EXPORT / SETTINGS BAR
+   =========================== */
+#tools-bar {
+  background: var(--white);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding: 14px 5vw;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 800;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.07);
+  transition: transform var(--transition);
+}
+
+#tools-bar.hidden { transform: translateY(100%); }
+
+.tool-btn {
+  background: var(--grey-light);
+  border: 1px solid rgba(0,0,0,0.08);
+  color: var(--grey-dark);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.tool-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+.tool-btn.gold { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 600; }
+.tool-btn.gold:hover { background: var(--gold-dark); }
+
+.tools-spacer { flex: 1; }
+
+#toggle-tools-btn {
+  position: fixed;
+  bottom: 72px;
+  right: 20px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 801;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#toggle-tools-btn:hover { transform: scale(1.08); }
+
+/* ===========================
+   SETTINGS PANEL
+   =========================== */
+#settings-panel {
+  position: fixed;
+  top: 64px;
+  right: 0;
+  width: 300px;
+  height: calc(100vh - 64px);
+  background: var(--white);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+  z-index: 870;
+  overflow-y: auto;
+  padding: 24px;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+}
+
+#settings-panel.open { transform: translateX(0); }
+
+.settings-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--dark);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.settings-group { margin-bottom: 24px; }
+.settings-group-label {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  gap: 10px;
+}
+
+.settings-row label { font-size: 0.85rem; color: var(--dark); flex: 1; }
+
+.toggle-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform var(--transition);
+}
+
+.toggle-switch input:checked + .toggle-slider { background: var(--gold); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+.settings-select, .settings-range {
+  background: var(--grey-light);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: var(--dark);
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.settings-range { width: 100%; margin-top: 6px; accent-color: var(--gold); }
+
+/* ===========================
+   MODAL
+   =========================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.18s ease;
+}
+
+.modal-overlay.open { display: flex; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.22s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+
+.modal input, .modal textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 7px;
+  font-size: 0.88rem;
+  color: var(--dark);
+  background: var(--grey-light);
+  margin-bottom: 12px;
+  outline: none;
+  font-family: var(--font-body);
+  resize: vertical;
+}
+
+.modal input:focus, .modal textarea:focus { border-color: var(--gold); }
+
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background var(--transition);
+}
+
+.btn-primary:hover { background: var(--gold-dark); }
+
+.btn-secondary {
+  background: var(--grey-light);
+  color: var(--grey-dark);
+  border: 1px solid rgba(0,0,0,0.1);
+  padding: 10px 20px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-secondary:hover { border-color: var(--grey-dark); }
+
+/* ===========================
+   TOAST
+   =========================== */
+#toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--black);
+  color: var(--gold);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(212,175,55,0.3);
+  z-index: 1200;
+  opacity: 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+#main-footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 40px 5vw 100px;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.footer-divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(212,175,55,0.3);
+  margin: 16px auto;
+}
+
+/* ===========================
+   PRINT STYLES
+   =========================== */
+@media print {
+  #main-nav, #tools-bar, #toggle-tools-btn, #filter-bar, #settings-panel, .edit-controls, .add-btn, .drag-handle { display: none !important; }
+  body { background: white; }
+  .category-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  #hero { background: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+.fade-in { animation: fadeIn 0.4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ===========================
+   MISC
+   =========================== */
+.gold-text { color: var(--gold); }
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+  margin: 40px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--grey);
+  font-size: 0.9rem;
+}
+
+.empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+/* Excel import */
+#excel-import-input { display: none; }
+
+/* Crop modal */
+#crop-modal img { max-width: 100%; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div id="announcement-bar" aria-label="Announcement">
+  ✦ &nbsp; Premium Quality Guaranteed &nbsp; ✦ &nbsp; Sourced From The Finest Origins &nbsp; ✦
+</div>
+
+<!-- Navigation -->
+<nav id="main-nav" role="navigation" aria-label="Main Navigation">
+  <div class="nav-logo" onclick="showPage('home')" aria-label="MANNAT Home">MANNAT</div>
+
+  <ul class="nav-links" role="list">
+    <li><a onclick="showPage('home')" tabindex="0" aria-label="Home">Home</a></li>
+    <li><a onclick="showPage('categories')" tabindex="0" aria-label="Categories">Categories</a></li>
+    <li><a onclick="showPage('about')" tabindex="0" aria-label="About">About</a></li>
+    <li><a onclick="showPage('contact')" tabindex="0" aria-label="Contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <input type="text" id="search-input-nav" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+    <button class="nav-btn" onclick="toggleSettings()" aria-label="Settings">⚙</button>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<nav id="mobile-menu" aria-label="Mobile Menu">
+  <a onclick="showPage('home');closeMobileMenu()">Home</a>
+  <a onclick="showPage('categories');closeMobileMenu()">Categories</a>
+  <a onclick="showPage('about');closeMobileMenu()">About</a>
+  <a onclick="showPage('contact');closeMobileMenu()">Contact</a>
+</nav>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="home" class="page active" role="main">
+
+  <!-- Hero -->
+  <section id="hero" aria-labelledby="hero-logo-text">
+    <label id="hero-logo-wrap" for="logo-upload-input" title="Click to upload logo" aria-label="Upload logo">
+      <img id="hero-logo-img" alt="MANNAT Logo" src="">
+      <div id="hero-logo-text" contenteditable="false" spellcheck="false">MANNAT</div>
+      <div id="hero-tagline" contenteditable="false">Premium Dry Fruits &bull; Namkeen &bull; Seeds &bull; Snacks</div>
+    </label>
+    <input type="file" id="logo-upload-input" accept="image/*" aria-label="Upload logo file">
+
+    <div class="hero-divider"></div>
+
+    <div id="hero-subtitle" contenteditable="false" spellcheck="false">
+      Serving Premium Quality Since Years
+    </div>
+  </section>
+
+  <!-- Category preview on home -->
+  <section id="home-categories" style="padding: 60px 5vw 80px;">
+    <p class="section-eyebrow">Our Collections</p>
+    <h2 class="section-title">Browse Categories</h2>
+    <p class="section-subtitle" id="home-intro" contenteditable="false">Discover our handpicked selection of the finest dry fruits, seeds, namkeen and snacks from around the world.</p>
+    <div id="home-cat-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:32px;"></div>
+  </section>
+
+</div>
+
+<!-- ===================== CATEGORIES PAGE ===================== -->
+<div id="categories" class="page">
+
+  <div id="filter-bar" role="search" aria-label="Filter products">
+    <span class="filter-label">Filter:</span>
+    <div class="filter-chips" id="cat-chips"></div>
+    <div class="alpha-filter" id="alpha-filter" aria-label="Filter by letter"></div>
+  </div>
+
+  <section id="categories-page" aria-label="Product Catalogue">
+    <p class="section-eyebrow">Full Catalogue</p>
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-subtitle">All categories &mdash; tap any subcategory to expand.</p>
+
+    <div id="categories-grid" role="list" aria-label="Product categories"></div>
+
+    <div class="add-category-wrap">
+      <button class="add-btn" style="max-width:320px;margin:0 auto;" onclick="addCategory()" aria-label="Add new category">+ Add Category</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="about" class="page">
+  <section id="about-page" aria-labelledby="about-title">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title" id="about-title" contenteditable="false">About MANNAT</h2>
+    <div class="about-gold-line"></div>
+    <div id="about-content" contenteditable="false" spellcheck="false">
+      <p>Welcome to <strong>MANNAT Premium Dry Fruits</strong> – where tradition meets quality. For generations, we have been dedicated to bringing you the finest dry fruits, seeds, namkeen, and snacks sourced from the most renowned origins across the world.</p>
+      <p>From the fertile valleys of Kashmir to the sun-drenched orchards of California, every product in our catalogue is carefully selected, quality-checked, and packaged to preserve its natural flavour and nutritional value.</p>
+      <p>At MANNAT, we believe that premium quality should not be a luxury – it should be a standard. Our commitment to sourcing the best, combined with our passion for delivering excellence, has made us a trusted name for families, gifting occasions, and festive celebrations alike.</p>
+      <p>Whether you are looking for everyday healthy snacking, gourmet gifts, or speciality items for your kitchen, MANNAT has it all. Explore our catalogue and discover the world of premium dry fruits, one bite at a time.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="contact" class="page">
+  <section id="contact-page" aria-labelledby="contact-title">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title" id="contact-title">Contact Us</h2>
+
+    <div class="contact-grid" id="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-icon">🏪</div>
+        <div class="contact-card-label">Store Name</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="storeName">MANNAT Premium Dry Fruits</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Address</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="address">123, Main Market, Karol Bagh<br>New Delhi – 110005</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📱</div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="phone">+91 98765 43210</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="email">hello@mannatdryfruits.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🟢</div>
+        <div class="contact-card-label">WhatsApp</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="whatsapp">+91 98765 43210</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📸</div>
+        <div class="contact-card-label">Instagram</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="instagram">@mannatdryfruits</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🗺️</div>
+        <div class="contact-card-label">Google Maps</div>
+        <div class="contact-card-value" contenteditable="false" data-contact="maps">
+          <a href="#" target="_blank" rel="noopener">View on Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== SEARCH RESULTS PAGE ===================== -->
+<div id="search-results" class="page">
+  <section id="search-results-page">
+    <h2 id="search-results-title">Search Results</h2>
+    <p id="search-results-count"></p>
+    <div id="search-results-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;"></div>
+  </section>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="main-footer" role="contentinfo">
+  <div class="footer-brand" contenteditable="false">MANNAT</div>
+  <div>Premium Dry Fruits &bull; Namkeen &bull; Seeds &bull; Snacks</div>
+  <div class="footer-divider"></div>
+  <div>&copy; <span id="footer-year"></span> MANNAT. All rights reserved. &nbsp;|&nbsp; Catalogue Edition</div>
+</footer>
+
+<!-- ===================== TOOLS BAR ===================== -->
+<div id="tools-bar" role="toolbar" aria-label="Catalogue Tools">
+  <button class="tool-btn" onclick="window.print()" title="Print catalogue">🖨 Print</button>
+  <label class="tool-btn" style="cursor:pointer;" title="Import products from Excel">
+    📊 Import Excel
+  </label>
+  <div class="tools-spacer"></div>
+  <button class="tool-btn gold" onclick="exportPDF()" title="Download as PDF">⬇ Download PDF</button>
+</div>
+
+<button id="toggle-tools-btn" onclick="toggleToolsBar()" title="Toggle tools" aria-label="Toggle tools bar">🔧</button>
+
+<input type="file" id="json-import-input" accept=".json" style="display:none;">
+
+<!-- ===================== SETTINGS PANEL ===================== -->
+<aside id="settings-panel" aria-label="Settings" role="complementary">
+  <div class="settings-title">⚙ Settings</div>
+
+  <div class="settings-group">
+    <div class="settings-group-label">Theme</div>
+    <div class="settings-row">
+      <label for="dark-mode-toggle">Dark Mode</label>
+      <label class="toggle-switch">
+        <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode(this.checked)">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-label">Typography</div>
+    <div class="settings-row">
+      <label for="font-size-range">Font Size</label>
+    </div>
+    <input type="range" class="settings-range" id="font-size-range" min="13" max="20" value="16" oninput="setFontSize(this.value)">
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-label">Layout</div>
+    <div class="settings-row">
+      <label for="layout-select">Category Layout</label>
+      <select class="settings-select" id="layout-select" onchange="setCategoryLayout(this.value)">
+        <option value="grid">Grid</option>
+        <option value="list">List</option>
+      </select>
+    </div>
+    <div class="settings-row">
+      <label for="expand-all-toggle">Expand All</label>
+      <label class="toggle-switch">
+        <input type="checkbox" id="expand-all-toggle" onchange="toggleExpandAll(this.checked)">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-label">Gold Accent</div>
+    <div class="settings-row">
+      <label for="gold-color-pick">Accent Colour</label>
+      <input type="color" id="gold-color-pick" value="#D4AF37" oninput="setGoldColor(this.value)"
+        style="border:none;background:none;cursor:pointer;width:36px;height:28px;">
+    </div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <button class="btn-secondary" style="width:100%" onclick="resetAllData()">⚠ Reset Catalogue</button>
+  </div>
+</aside>
+
+<!-- ===================== MODAL ===================== -->
+<div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 class="modal-title" id="modal-title">Add Item</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" id="modal-confirm-btn">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ============================================================
+//  DEFAULT CATALOGUE DATA
+// ============================================================
+const DEFAULT_CATALOGUE = [
+  {
+    id: 'cat-1', name: 'Dry Fruits', emoji: '🥜', img: '',
+    subcategories: [
+      { id: 'sub-1-1', name: 'Almonds', img: '', products: ['California Premium Almond','Mamra Almond','Gurbandi Almond','Irani Almond','Kashmiri Almond'] },
+      { id: 'sub-1-2', name: 'Cashews', img: '', products: ['W180 Cashew','W240 Cashew','W320 Cashew','Split Cashew','Roasted Cashew','Salted Cashew'] },
+      { id: 'sub-1-3', name: 'Pistachios', img: '', products: ['Iranian Pistachio','Afghan Pistachio','Roasted Pistachio','Salted Pistachio','Green Peeled Pistachio'] },
+      { id: 'sub-1-4', name: 'Walnuts', img: '', products: ['Kashmiri Walnut (Light)','Kashmiri Walnut (Halves)','California Walnut','Walnut Kernels','Inshell Walnut'] },
+      { id: 'sub-1-5', name: 'Raisins', img: '', products: ['Green Raisin','Black Raisin','Golden Raisin','Kishmish','Sultana Raisin'] },
+      { id: 'sub-1-6', name: 'Dates', img: '', products: ['Medjool Dates','Kimia Dates','Ajwa Dates','Omani Dates','Safawi Dates','Mabroom Dates'] },
+      { id: 'sub-1-7', name: 'Figs', img: '', products: ['Turkish Fig','Afghani Fig','Dried Fig Slices','Premium Anjeer'] },
+      { id: 'sub-1-8', name: 'Apricots', img: '', products: ['Dried Apricot','Hunza Apricot','Irani Apricot','Seedless Apricot'] },
+      { id: 'sub-1-9', name: 'Hazelnuts', img: '', products: ['Turkish Hazelnut','Roasted Hazelnut','Hazelnut Kernels'] },
+      { id: 'sub-1-10', name: 'Brazil Nuts', img: '', products: ['Premium Brazil Nut','Organic Brazil Nut'] },
+    ]
+  },
+  {
+    id: 'cat-2', name: 'Healthy Seeds', emoji: '🌱', img: '',
+    subcategories: [
+      { id: 'sub-2-1', name: 'Pumpkin Seeds', img: '', products: ['Raw Pumpkin Seed','Roasted Pumpkin Seed','Salted Pumpkin Seed','Organic Pumpkin Seed'] },
+      { id: 'sub-2-2', name: 'Sunflower Seeds', img: '', products: ['Raw Sunflower Seed','Roasted Sunflower Seed','Striped Sunflower Seed'] },
+      { id: 'sub-2-3', name: 'Flax Seeds', img: '', products: ['Brown Flax Seed','Golden Flax Seed','Roasted Flax Seed'] },
+      { id: 'sub-2-4', name: 'Chia Seeds', img: '', products: ['Black Chia Seed','White Chia Seed','Organic Chia Seed'] },
+      { id: 'sub-2-5', name: 'Sesame Seeds', img: '', products: ['White Sesame','Black Sesame','Roasted Sesame','Hulled Sesame'] },
+      { id: 'sub-2-6', name: 'Watermelon Seeds', img: '', products: ['Raw Watermelon Seed','Roasted Watermelon Seed','Salted Watermelon Seed'] },
+      { id: 'sub-2-7', name: 'Melon Seeds (Magaz)', img: '', products: ['Chardana Magaz','Kacchi Magaz','Roasted Magaz'] },
+      { id: 'sub-2-8', name: 'Hemp Seeds', img: '', products: ['Organic Hemp Seed','Hulled Hemp Seed'] },
+      { id: 'sub-2-9', name: 'Quinoa', img: '', products: ['White Quinoa','Red Quinoa','Black Quinoa','Tri-colour Quinoa'] },
+      { id: 'sub-2-10', name: 'Pine Nuts', img: '', products: ['Italian Pine Nut','Chinese Pine Nut','Himalayan Pine Nut'] },
+    ]
+  },
+  {
+    id: 'cat-3', name: 'Makhana', emoji: '🍥', img: '',
+    subcategories: [
+      { id: 'sub-3-1', name: 'Plain Makhana', img: '', products: ['Sixer Makhana','Fiver Makhana','Fower Makhana','Organic Makhana'] },
+      { id: 'sub-3-2', name: 'Flavoured Makhana', img: '', products: ['Peri Peri Makhana','Cheese & Herbs Makhana','Pudina Makhana','Masala Makhana','Caramel Makhana'] },
+      { id: 'sub-3-3', name: 'Roasted Makhana', img: '', products: ['Classic Roasted Makhana','Ghee Roasted Makhana','Himalayan Pink Salt Makhana'] },
+      { id: 'sub-3-4', name: 'Makhana Mix', img: '', products: ['Dry Fruit & Makhana Mix','Makhana Trail Mix','Makhana Crunch Mix'] },
+      { id: 'sub-3-5', name: 'Premium Makhana', img: '', products: ['Extra Large Makhana','Gift Box Makhana','Organic Premium Makhana'] },
+    ]
+  },
+  {
+    id: 'cat-4', name: 'Namkeen', emoji: '🧂', img: '',
+    subcategories: [
+      { id: 'sub-4-1', name: 'Bhujia & Sev', img: '', products: ['Aloo Bhujia','Moong Dal Bhujia','Palak Bhujia','Besan Sev','Ratlami Sev','Gathiya Sev'] },
+      { id: 'sub-4-2', name: 'Mixture', img: '', products: ['Bombay Mixture','Madras Mixture','Delhi Special Mixture','Dry Fruit Mixture'] },
+      { id: 'sub-4-3', name: 'Chivda', img: '', products: ['Poha Chivda','Corn Flakes Chivda','Thin Poha Chivda','Nagpur Chivda'] },
+      { id: 'sub-4-4', name: 'Dal Namkeen', img: '', products: ['Moong Dal','Chana Dal','Masoor Dal','Mixed Dal Namkeen'] },
+      { id: 'sub-4-5', name: 'Nuts Namkeen', img: '', products: ['Masala Groundnut','Fried Peanut','Cashew Namkeen','Almond Namkeen'] },
+      { id: 'sub-4-6', name: 'Special Namkeen', img: '', products: ['Raj Kachori','Papdi','Mathri','Khatta Meetha Namkeen','Farali Namkeen'] },
+      { id: 'sub-4-7', name: 'Chakli & Murukku', img: '', products: ['Rice Chakli','Wheat Murukku','Butter Murukku','Maida Chakli'] },
+    ]
+  },
+  {
+    id: 'cat-5', name: 'Snacks', emoji: '🍿', img: '',
+    subcategories: [
+      { id: 'sub-5-1', name: 'Roasted Snacks', img: '', products: ['Roasted Chana','Masala Chana','Kurmura','Roasted Corn','Roasted Groundnut'] },
+      { id: 'sub-5-2', name: 'Trail Mix', img: '', products: ['Classic Trail Mix','Tropical Trail Mix','Energy Trail Mix','Student Trail Mix'] },
+      { id: 'sub-5-3', name: 'Bars & Bites', img: '', products: ['Dry Fruit Bar','Chikki (Peanut)','Chikki (Sesame)','Chikki (Dry Fruit)','Coconut Bar'] },
+      { id: 'sub-5-4', name: 'Popcorn', img: '', products: ['Classic Salted Popcorn','Butter Popcorn','Cheese Popcorn','Caramel Popcorn'] },
+      { id: 'sub-5-5', name: 'Chips & Crisps', img: '', products: ['Banana Chips','Tapioca Chips','Potato Chips','Sweet Potato Chips','Vegetable Crisps'] },
+      { id: 'sub-5-6', name: 'Energy Snacks', img: '', products: ['Protein Mix','Gym Mix','Morning Power Mix','Diabetic Friendly Mix'] },
+    ]
+  },
+  {
+    id: 'cat-6', name: 'Gift Packs', emoji: '🎁', img: '',
+    subcategories: [
+      { id: 'sub-6-1', name: 'Festive Hampers', img: '', products: ['Diwali Premium Hamper','Eid Special Hamper','Christmas Dry Fruit Basket','New Year Gift Box'] },
+      { id: 'sub-6-2', name: 'Wedding Collections', img: '', products: ['Shaadi Special Box','Return Gift Pack','Bridal Dry Fruit Thali','Engagement Box'] },
+      { id: 'sub-6-3', name: 'Corporate Gifts', img: '', products: ['Executive Gift Box','Corporate Premium Box','Bulk Corporate Pack','Personalised Gift Box'] },
+      { id: 'sub-6-4', name: 'Luxury Boxes', img: '', products: ['Velvet Box Premium','Gold Edition Box','Royal Dry Fruit Box','Maharaja Box'] },
+      { id: 'sub-6-5', name: 'Combo Packs', img: '', products: ['Dry Fruit Combo (3-in-1)','Seeds & Nuts Combo','Makhana Combo Pack','Family Super Pack'] },
+    ]
+  },
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let catalogue = [];
+let editMode = false;
+let currentCatFilter = 'all';
+let currentAlpha = '';
+let settingsOpen = false;
+let toolsVisible = true;
+let dragSrcEl = null;
+let saveTimer = null;
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  loadFromStorage();
+  renderCatalogue();
+  renderFilterChips();
+  renderAlphaFilter();
+  renderHomeCats();
+  attachSearchListener();
+  attachImportListeners();
+  loadSettings();
+});
+
+// ============================================================
+//  STORAGE
+// ============================================================
+function saveToStorage() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem('mannat_catalogue', JSON.stringify(catalogue));
+      const settings = {
+        darkMode: document.body.classList.contains('dark-mode'),
+        fontSize: document.documentElement.style.getPropertyValue('--font-size') || '16px',
+        gold: getComputedStyle(document.documentElement).getPropertyValue('--gold').trim(),
+        layout: document.getElementById('layout-select').value,
+        heroTitle: document.getElementById('hero-logo-text').textContent,
+        heroTagline: document.getElementById('hero-tagline').textContent,
+        heroSubtitle: document.getElementById('hero-subtitle').textContent,
+        aboutContent: document.getElementById('about-content').innerHTML,
+        aboutTitle: document.getElementById('about-title').textContent,
+        logoSrc: document.getElementById('hero-logo-img').src,
+        contact: gatherContactData(),
+      };
+      localStorage.setItem('mannat_settings', JSON.stringify(settings));
+    } catch(e) { console.warn('Storage error', e); }
+  }, 600);
+}
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem('mannat_catalogue');
+    catalogue = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CATALOGUE));
+  } catch(e) {
+    catalogue = JSON.parse(JSON.stringify(DEFAULT_CATALOGUE));
+  }
+}
+
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem('mannat_settings') || 'null');
+    if (!s) return;
+    if (s.darkMode) { document.body.classList.add('dark-mode'); document.getElementById('dark-mode-toggle').checked = true; }
+    if (s.fontSize) { document.documentElement.style.setProperty('--font-size', s.fontSize); document.getElementById('font-size-range').value = parseInt(s.fontSize); }
+    if (s.gold) { document.documentElement.style.setProperty('--gold', s.gold); document.getElementById('gold-color-pick').value = s.gold; }
+    if (s.layout) { document.getElementById('layout-select').value = s.layout; setCategoryLayout(s.layout, false); }
+    if (s.heroTitle) document.getElementById('hero-logo-text').textContent = s.heroTitle;
+    if (s.heroTagline) document.getElementById('hero-tagline').textContent = s.heroTagline;
+    if (s.heroSubtitle) document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+    if (s.aboutContent) document.getElementById('about-content').innerHTML = s.aboutContent;
+    if (s.aboutTitle) document.getElementById('about-title').textContent = s.aboutTitle;
+    if (s.logoSrc && s.logoSrc.length > 4) {
+      const img = document.getElementById('hero-logo-img');
+      img.src = s.logoSrc;
+      img.style.display = 'block';
+      document.getElementById('hero-logo-text').style.display = 'none';
+      document.getElementById('hero-tagline').style.display = 'none';
+      document.getElementById('logo-upload-hint').textContent = 'Click to replace logo';
+    }
+    if (s.contact) applyContactData(s.contact);
+  } catch(e) {}
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(id === 'categories' ? 'categories' : id === 'about' ? 'about' : id === 'contact' ? 'contact' : id === 'search-results' ? 'search-results' : 'home');
+  if (page) {
+    page.classList.add('active');
+    page.classList.add('fade-in');
+    setTimeout(() => page.classList.remove('fade-in'), 400);
+  }
+  document.getElementById('filter-bar').style.display = id === 'categories' ? '' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMobileMenu() {
+  const m = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger');
+  const open = m.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open.toString());
+}
+
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+}
+
+// ============================================================
+//  EDIT MODE
+// ============================================================
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  const btn = document.getElementById('edit-toggle-btn');
+  btn.classList.toggle('edit-active', editMode);
+  btn.setAttribute('aria-pressed', editMode.toString());
+
+  // Toggle contenteditable on hero & about
+  const editables = ['hero-logo-text','hero-tagline','hero-subtitle','about-title','about-content','home-intro'];
+  editables.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.contentEditable = editMode ? 'true' : 'false';
+      el.addEventListener('input', () => saveToStorage());
+    }
+  });
+
+  // Contact fields
+  document.querySelectorAll('[data-contact]').forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+    el.addEventListener('input', () => saveToStorage());
+  });
+
+  // Re-render with edit controls
+  renderCatalogue();
+  renderHomeCats();
+
+  showToast(editMode ? 'Edit mode on – click any text to edit' : 'Changes saved');
+}
+
+// ============================================================
+//  CATALOGUE RENDER
+// ============================================================
+function renderCatalogue(filteredCats) {
+  const grid = document.getElementById('categories-grid');
+  const cats = filteredCats || getFilteredCatalogue();
+  grid.innerHTML = '';
+
+  if (cats.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div>No products found.</div>`;
+    return;
+  }
+
+  cats.forEach((cat, ci) => {
+    const card = createCategoryCard(cat, ci);
+    grid.appendChild(card);
+  });
+}
+
+function createCategoryCard(cat, ci) {
+  const card = document.createElement('div');
+  card.className = 'category-card';
+  card.setAttribute('role', 'listitem');
+  card.dataset.catId = cat.id;
+  card.draggable = editMode;
+
+  // Header
+  const header = document.createElement('div');
+  header.className = 'category-card-header';
+
+  // Image or emoji
+  if (cat.img) {
+    const img = document.createElement('img');
+    img.src = cat.img;
+    img.className = 'category-card-img';
+    img.alt = cat.name;
+    header.appendChild(img);
+  } else {
+    const ph = document.createElement('div');
+    ph.className = 'category-card-img-placeholder';
+    ph.textContent = cat.emoji || '🥜';
+    ph.setAttribute('aria-hidden', 'true');
+    header.appendChild(ph);
+  }
+
+  // Upload overlay (edit mode)
+  const upOverlay = document.createElement('div');
+  upOverlay.className = 'img-upload-overlay';
+  upOverlay.innerHTML = `
+    <button onclick="triggerCatImgUpload('${cat.id}')" aria-label="Upload image">📷 Upload</button>
+    ${cat.img ? `<button onclick="deleteCatImg('${cat.id}')" aria-label="Remove image">🗑 Remove</button>` : ''}
+  `;
+  header.appendChild(upOverlay);
+
+  // Overlay text
+  const overlay = document.createElement('div');
+  overlay.className = 'category-card-overlay';
+
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'category-card-title-wrap';
+
+  const nameEl = document.createElement('span');
+  nameEl.className = 'category-card-name';
+  nameEl.textContent = cat.name;
+  nameEl.setAttribute('spellcheck', 'false');
+  if (editMode) {
+    nameEl.contentEditable = 'true';
+    nameEl.addEventListener('blur', () => { cat.name = nameEl.textContent.trim(); saveToStorage(); renderFilterChips(); renderHomeCats(); });
+  }
+
+  const countEl = document.createElement('span');
+  countEl.className = 'category-card-count';
+  const productCount = cat.subcategories.reduce((s, sc) => s + sc.products.length, 0);
+  countEl.textContent = productCount + ' items';
+
+  const editCtrl = document.createElement('div');
+  editCtrl.className = 'edit-controls';
+  editCtrl.innerHTML = `
+    <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⠿</span>
+    <button class="edit-btn del" onclick="deleteCategory('${cat.id}')" title="Delete category" aria-label="Delete ${cat.name}">✕</button>
+  `;
+
+  titleWrap.appendChild(nameEl);
+  titleWrap.appendChild(countEl);
+  titleWrap.appendChild(editCtrl);
+  overlay.appendChild(titleWrap);
+  header.appendChild(overlay);
+
+  // Body – subcategories
+  const body = document.createElement('div');
+  body.className = 'category-card-body';
+
+  const subList = document.createElement('div');
+  subList.className = 'subcategory-list';
+
+  cat.subcategories.forEach((sub, si) => {
+    subList.appendChild(createSubcategoryItem(cat, sub, si));
+  });
+
+  // Add subcategory button
+  const addSubBtn = document.createElement('button');
+  addSubBtn.className = 'add-btn';
+  addSubBtn.textContent = '+ Add Subcategory';
+  addSubBtn.setAttribute('aria-label', 'Add subcategory to ' + cat.name);
+  addSubBtn.addEventListener('click', () => addSubcategory(cat.id));
+
+  body.appendChild(subList);
+  body.appendChild(addSubBtn);
+
+  card.appendChild(header);
+  card.appendChild(body);
+
+  // Drag events
+  card.addEventListener('dragstart', onDragStart);
+  card.addEventListener('dragover', onDragOver);
+  card.addEventListener('drop', onDrop);
+  card.addEventListener('dragend', onDragEnd);
+
+  return card;
+}
+
+function createSubcategoryItem(cat, sub, si) {
+  const item = document.createElement('div');
+  item.className = 'subcategory-item';
+  item.dataset.subId = sub.id;
+
+  const hdr = document.createElement('div');
+  hdr.className = 'subcategory-header';
+  hdr.setAttribute('role', 'button');
+  hdr.setAttribute('tabindex', '0');
+  hdr.setAttribute('aria-expanded', 'false');
+  hdr.setAttribute('aria-controls', 'products-' + sub.id);
+
+  const nameEl = document.createElement('span');
+  nameEl.className = 'subcategory-name';
+  nameEl.textContent = sub.name;
+  nameEl.setAttribute('spellcheck', 'false');
+  if (editMode) {
+    nameEl.contentEditable = 'true';
+    nameEl.addEventListener('blur', () => { sub.name = nameEl.textContent.trim(); saveToStorage(); });
+    nameEl.addEventListener('click', e => e.stopPropagation());
+  }
+
+  const toggle = document.createElement('span');
+  toggle.className = 'subcategory-toggle';
+  toggle.textContent = '▾';
+  toggle.setAttribute('aria-hidden', 'true');
+
+  const editCtrl = document.createElement('div');
+  editCtrl.className = 'edit-controls';
+  editCtrl.innerHTML = `
+    <button class="edit-btn del" title="Delete subcategory" aria-label="Delete ${sub.name}">✕</button>
+  `;
+  editCtrl.querySelector('button').addEventListener('click', e => { e.stopPropagation(); deleteSubcategory(cat.id, sub.id); });
+
+  hdr.appendChild(nameEl);
+  hdr.appendChild(toggle);
+  hdr.appendChild(editCtrl);
+
+  // Product list
+  const prodList = document.createElement('div');
+  prodList.className = 'product-list';
+  prodList.id = 'products-' + sub.id;
+
+  sub.products.forEach((prod, pi) => {
+    prodList.appendChild(createProductItem(cat, sub, prod, pi));
+  });
+
+  // Add product btn
+  const addProdBtn = document.createElement('button');
+  addProdBtn.className = 'add-btn';
+  addProdBtn.textContent = '+ Add Product';
+  addProdBtn.setAttribute('aria-label', 'Add product to ' + sub.name);
+  addProdBtn.addEventListener('click', e => { e.stopPropagation(); addProduct(cat.id, sub.id); });
+  prodList.appendChild(addProdBtn);
+
+  hdr.addEventListener('click', () => {
+    const open = item.classList.toggle('open');
+    hdr.setAttribute('aria-expanded', open.toString());
+  });
+
+  hdr.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hdr.click(); }
+  });
+
+  item.appendChild(hdr);
+  item.appendChild(prodList);
+  return item;
+}
+
+function createProductItem(cat, sub, prod, pi) {
+  const item = document.createElement('div');
+  item.className = 'product-item';
+
+  const dot = document.createElement('span');
+  dot.className = 'product-dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  const nameEl = document.createElement('span');
+  nameEl.className = 'product-name';
+  nameEl.textContent = prod;
+  nameEl.setAttribute('spellcheck', 'false');
+  if (editMode) {
+    nameEl.contentEditable = 'true';
+    nameEl.addEventListener('blur', () => {
+      sub.products[pi] = nameEl.textContent.trim();
+      saveToStorage();
+    });
+  }
+
+  const editCtrl = document.createElement('div');
+  editCtrl.className = 'edit-controls';
+  editCtrl.innerHTML = `<button class="edit-btn del" title="Delete product" aria-label="Delete ${prod}">✕</button>`;
+  editCtrl.querySelector('button').addEventListener('click', () => deleteProduct(cat.id, sub.id, pi));
+
+  item.appendChild(dot);
+  item.appendChild(nameEl);
+  item.appendChild(editCtrl);
+  return item;
+}
+
+// ============================================================
+//  HOME CATEGORY TILES
+// ============================================================
+function renderHomeCats() {
+  const grid = document.getElementById('home-cat-grid');
+  grid.innerHTML = '';
+  catalogue.forEach(cat => {
+    const tile = document.createElement('div');
+    tile.style.cssText = `
+      background:var(--white);border-radius:var(--radius);padding:20px 12px;text-align:center;
+      cursor:pointer;box-shadow:var(--shadow-sm);transition:all var(--transition);border:1px solid rgba(0,0,0,0.05);
+    `;
+    tile.setAttribute('tabindex','0');
+    tile.setAttribute('role','button');
+    tile.setAttribute('aria-label','View '+cat.name);
+    tile.innerHTML = `
+      <div style="font-size:2.2rem;margin-bottom:8px;">${cat.emoji||'🥜'}</div>
+      <div style="font-family:var(--font-display);font-size:0.9rem;color:var(--dark);letter-spacing:1px;">${cat.name}</div>
+      <div style="font-size:0.72rem;color:var(--gold-dark);margin-top:4px;letter-spacing:0.5px;">${cat.subcategories.reduce((s,sc)=>s+sc.products.length,0)} items</div>
+    `;
+    tile.addEventListener('click', () => { showPage('categories'); currentCatFilter = cat.id; renderFilterChips(); renderCatalogue(); });
+    tile.addEventListener('mouseover', () => { tile.style.transform='translateY(-3px)'; tile.style.boxShadow='var(--shadow-md)'; });
+    tile.addEventListener('mouseout', () => { tile.style.transform=''; tile.style.boxShadow='var(--shadow-sm)'; });
+    tile.addEventListener('keydown', e => { if(e.key==='Enter') tile.click(); });
+    grid.appendChild(tile);
+  });
+}
+
+// ============================================================
+//  FILTER CHIPS
+// ============================================================
+function renderFilterChips() {
+  const container = document.getElementById('cat-chips');
+  container.innerHTML = '';
+  const allChip = makeChip('All', 'all');
+  container.appendChild(allChip);
+  catalogue.forEach(cat => {
+    container.appendChild(makeChip(cat.name, cat.id));
+  });
+}
+
+function makeChip(label, value) {
+  const chip = document.createElement('button');
+  chip.className = 'chip' + (currentCatFilter === value ? ' active' : '');
+  chip.textContent = label;
+  chip.setAttribute('aria-pressed', (currentCatFilter === value).toString());
+  chip.addEventListener('click', () => {
+    currentCatFilter = value;
+    currentAlpha = '';
+    document.querySelectorAll('.chip').forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+    chip.classList.add('active');
+    chip.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+    renderCatalogue();
+  });
+  return chip;
+}
+
+function renderAlphaFilter() {
+  const container = document.getElementById('alpha-filter');
+  container.innerHTML = '';
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'alpha-btn';
+    btn.textContent = letter;
+    btn.setAttribute('aria-label', 'Filter by ' + letter);
+    btn.addEventListener('click', () => {
+      if (currentAlpha === letter) { currentAlpha = ''; btn.classList.remove('active'); }
+      else {
+        currentAlpha = letter;
+        document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderCatalogue();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function getFilteredCatalogue() {
+  let cats = catalogue;
+  if (currentCatFilter !== 'all') {
+    cats = cats.filter(c => c.id === currentCatFilter);
+  }
+  if (currentAlpha) {
+    cats = cats.map(cat => ({
+      ...cat,
+      subcategories: cat.subcategories.map(sub => ({
+        ...sub,
+        products: sub.products.filter(p => p.toUpperCase().startsWith(currentAlpha))
+      })).filter(sub => sub.products.length > 0)
+    })).filter(cat => cat.subcategories.length > 0);
+  }
+  return cats;
+}
+
+// ============================================================
+//  SEARCH
+// ============================================================
+function attachSearchListener() {
+  const input = document.getElementById('search-input-nav');
+  let searchTimer;
+  input.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => performSearch(input.value.trim()), 200);
+  });
+}
+
+function performSearch(query) {
+  if (!query) {
+    const prevPage = document.querySelector('.page.active');
+    if (prevPage && prevPage.id === 'search-results') showPage('home');
+    return;
+  }
+
+  const q = query.toLowerCase();
+  const results = [];
+
+  catalogue.forEach(cat => {
+    cat.subcategories.forEach(sub => {
+      sub.products.forEach(prod => {
+        if (prod.toLowerCase().includes(q) || sub.name.toLowerCase().includes(q) || cat.name.toLowerCase().includes(q)) {
+          results.push({ cat: cat.name, sub: sub.name, product: prod });
+        }
+      });
+    });
+  });
+
+  document.getElementById('search-results-title').textContent = `Results for "${query}"`;
+  document.getElementById('search-results-count').textContent = `${results.length} product${results.length !== 1 ? 's' : ''} found`;
+
+  const grid = document.getElementById('search-results-grid');
+  grid.innerHTML = '';
+
+  if (results.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div>No products match your search.</div>`;
+  } else {
+    results.forEach(r => {
+      const card = document.createElement('div');
+      card.style.cssText = 'background:var(--white);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-sm);border-left:3px solid var(--gold);';
+      card.innerHTML = `
+        <div style="font-size:0.72rem;color:var(--gold-dark);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">${r.cat} › ${r.sub}</div>
+        <div style="font-size:0.9rem;color:var(--dark);font-weight:500;">${r.product}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  showPage('search-results');
+}
+
+// ============================================================
+//  ADD / DELETE
+// ============================================================
+function addCategory() {
+  openModal('Add Category', '<input id="m-cat-name" placeholder="Category name" /><input id="m-cat-emoji" placeholder="Emoji (optional, e.g. 🥜)" maxlength="4">', () => {
+    const name = document.getElementById('m-cat-name').value.trim();
+    if (!name) return showToast('Please enter a category name');
+    const emoji = document.getElementById('m-cat-emoji').value.trim() || '🌟';
+    const id = 'cat-' + Date.now();
+    catalogue.push({ id, name, emoji, img: '', subcategories: [] });
+    saveToStorage(); renderCatalogue(); renderFilterChips(); renderHomeCats();
+    showToast('Category added: ' + name);
+    closeModal();
+  });
+}
+
+function addSubcategory(catId) {
+  openModal('Add Subcategory', '<input id="m-sub-name" placeholder="Subcategory name" />', () => {
+    const name = document.getElementById('m-sub-name').value.trim();
+    if (!name) return showToast('Please enter a name');
+    const cat = catalogue.find(c => c.id === catId);
+    if (!cat) return;
+    cat.subcategories.push({ id: 'sub-' + Date.now(), name, img: '', products: [] });
+    saveToStorage(); renderCatalogue();
+    showToast('Subcategory added: ' + name);
+    closeModal();
+  });
+}
+
+function addProduct(catId, subId) {
+  openModal('Add Product', '<input id="m-prod-name" placeholder="Product name" />', () => {
+    const name = document.getElementById('m-prod-name').value.trim();
+    if (!name) return showToast('Please enter a product name');
+    const cat = catalogue.find(c => c.id === catId);
+    if (!cat) return;
+    const sub = cat.subcategories.find(s => s.id === subId);
+    if (!sub) return;
+    sub.products.push(name);
+    saveToStorage(); renderCatalogue();
+    showToast('Product added: ' + name);
+    closeModal();
+  });
+}
+
+function deleteCategory(catId) {
+  const cat = catalogue.find(c => c.id === catId);
+  if (!cat) return;
+  if (!confirm(`Delete category "${cat.name}" and all its contents?`)) return;
+  catalogue = catalogue.filter(c => c.id !== catId);
+  saveToStorage(); renderCatalogue(); renderFilterChips(); renderHomeCats();
+  showToast('Category deleted');
+}
+
+function deleteSubcategory(catId, subId) {
+  const cat = catalogue.find(c => c.id === catId);
+  if (!cat) return;
+  const sub = cat.subcategories.find(s => s.id === subId);
+  if (!sub) return;
+  if (!confirm(`Delete subcategory "${sub.name}"?`)) return;
+  cat.subcategories = cat.subcategories.filter(s => s.id !== subId);
+  saveToStorage(); renderCatalogue();
+  showToast('Subcategory deleted');
+}
+
+function deleteProduct(catId, subId, pi) {
+  const cat = catalogue.find(c => c.id === catId);
+  if (!cat) return;
+  const sub = cat.subcategories.find(s => s.id === subId);
+  if (!sub) return;
+  const name = sub.products[pi];
+  if (!confirm(`Delete "${name}"?`)) return;
+  sub.products.splice(pi, 1);
+  saveToStorage(); renderCatalogue();
+  showToast('Product deleted');
+}
+
+// ============================================================
+//  IMAGES
+// ============================================================
+function triggerCatImgUpload(catId) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const cat = catalogue.find(c => c.id === catId);
+      if (cat) { cat.img = e.target.result; saveToStorage(); renderCatalogue(); }
+    };
+    reader.readAsDataURL(file);
+  });
+  input.click();
+}
+
+function deleteCatImg(catId) {
+  const cat = catalogue.find(c => c.id === catId);
+  if (cat) { cat.img = ''; saveToStorage(); renderCatalogue(); }
+}
+
+// Logo upload
+document.getElementById('logo-upload-input').addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('hero-logo-img');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('hero-logo-text').style.display = 'none';
+    document.getElementById('hero-tagline').style.display = 'none';
+    document.getElementById('logo-upload-hint').textContent = 'Click to replace logo';
+    saveToStorage();
+    showToast('Logo updated');
+  };
+  reader.readAsDataURL(file);
+});
+
+// Drag & drop on hero logo
+const heroWrap = document.getElementById('hero-logo-wrap');
+heroWrap.addEventListener('dragover', e => { e.preventDefault(); heroWrap.style.opacity='0.7'; });
+heroWrap.addEventListener('dragleave', () => { heroWrap.style.opacity=''; });
+heroWrap.addEventListener('drop', e => {
+  e.preventDefault(); heroWrap.style.opacity='';
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('hero-logo-img').src = ev.target.result;
+      document.getElementById('hero-logo-img').style.display = 'block';
+      document.getElementById('hero-logo-text').style.display = 'none';
+      document.getElementById('hero-tagline').style.display = 'none';
+      saveToStorage(); showToast('Logo updated via drag & drop');
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// ============================================================
+//  DRAG & DROP REORDER CATEGORIES
+// ============================================================
+function onDragStart(e) {
+  if (!editMode) { e.preventDefault(); return; }
+  dragSrcEl = this;
+  e.dataTransfer.effectAllowed = 'move';
+  this.style.opacity = '0.5';
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  return false;
+}
+
+function onDrop(e) {
+  e.stopPropagation();
+  if (dragSrcEl !== this) {
+    const fromId = dragSrcEl.dataset.catId;
+    const toId = this.dataset.catId;
+    const fromIdx = catalogue.findIndex(c => c.id === fromId);
+    const toIdx = catalogue.findIndex(c => c.id === toId);
+    if (fromIdx > -1 && toIdx > -1) {
+      const [moved] = catalogue.splice(fromIdx, 1);
+      catalogue.splice(toIdx, 0, moved);
+      saveToStorage();
+      renderCatalogue();
+      renderHomeCats();
+    }
+  }
+  return false;
+}
+
+function onDragEnd() {
+  document.querySelectorAll('.category-card').forEach(c => c.style.opacity='');
+  dragSrcEl = null;
+}
+
+// ============================================================
+//  SETTINGS
+// ============================================================
+function toggleSettings() {
+  settingsOpen = !settingsOpen;
+  document.getElementById('settings-panel').classList.toggle('open', settingsOpen);
+}
+
+function toggleDarkMode(on) {
+  document.body.classList.toggle('dark-mode', on);
+  saveToStorage();
+}
+
+function setFontSize(v) {
+  document.documentElement.style.setProperty('--font-size', v + 'px');
+  saveToStorage();
+}
+
+function setGoldColor(v) {
+  document.documentElement.style.setProperty('--gold', v);
+  // compute dark variant
+  saveToStorage();
+}
+
+function setCategoryLayout(v, save = true) {
+  const grid = document.getElementById('categories-grid');
+  grid.classList.toggle('list-layout', v === 'list');
+  if (save) saveToStorage();
+}
+
+function toggleExpandAll(on) {
+  document.querySelectorAll('.subcategory-item').forEach(item => {
+    item.classList.toggle('open', on);
+  });
+}
+
+// ============================================================
+//  TOOLS BAR
+// ============================================================
+function toggleToolsBar() {
+  toolsVisible = !toolsVisible;
+  document.getElementById('tools-bar').classList.toggle('hidden', !toolsVisible);
+  document.getElementById('toggle-tools-btn').textContent = toolsVisible ? '🔧' : '🔧';
+}
+
+// ============================================================
+//  EXPORT HTML
+// ============================================================
+function exportHTML() {
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mannat-catalogue.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('HTML exported');
+}
+
+// ============================================================
+//  EXPORT / IMPORT JSON
+// ============================================================
+function exportJSON() {
+  const data = {
+    version: 1,
+    exported: new Date().toISOString(),
+    catalogue,
+    meta: {
+      heroTitle: document.getElementById('hero-logo-text').textContent,
+      heroTagline: document.getElementById('hero-tagline').textContent,
+      heroSubtitle: document.getElementById('hero-subtitle').textContent,
+      aboutTitle: document.getElementById('about-title').textContent,
+      aboutContent: document.getElementById('about-content').innerHTML,
+      contact: gatherContactData(),
+    }
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mannat-catalogue.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('JSON exported');
+}
+
+document.getElementById('json-import-input').addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.catalogue) { catalogue = data.catalogue; saveToStorage(); renderCatalogue(); renderFilterChips(); renderHomeCats(); }
+      if (data.meta) {
+        if (data.meta.heroTitle) document.getElementById('hero-logo-text').textContent = data.meta.heroTitle;
+        if (data.meta.heroTagline) document.getElementById('hero-tagline').textContent = data.meta.heroTagline;
+        if (data.meta.heroSubtitle) document.getElementById('hero-subtitle').textContent = data.meta.heroSubtitle;
+        if (data.meta.aboutTitle) document.getElementById('about-title').textContent = data.meta.aboutTitle;
+        if (data.meta.aboutContent) document.getElementById('about-content').innerHTML = data.meta.aboutContent;
+        if (data.meta.contact) applyContactData(data.meta.contact);
+        saveToStorage();
+      }
+      showToast('Catalogue imported successfully');
+    } catch(err) { showToast('Import failed – invalid JSON'); }
+  };
+  reader.readAsText(file);
+  this.value = '';
+});
+
+// ============================================================
+//  EXPORT PDF
+// ============================================================
+function exportPDF() {
+  showToast('Opening print dialog for PDF…');
+  setTimeout(() => window.print(), 600);
+}
+
+// ============================================================
+//  EXCEL IMPORT
+// ============================================================
+function attachImportListeners() {
+  document.getElementById('excel-import-input').addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    // CSV fallback
+    if (file.name.endsWith('.csv')) {
+      const reader = new FileReader();
+      reader.onload = e => parseCSVToCatalogue(e.target.result);
+      reader.readAsText(file);
+    } else {
+      // For xlsx, we use FileReader as ArrayBuffer and parse manually (basic TSV-ish)
+      const reader = new FileReader();
+      reader.onload = e => {
+        // Try to extract text content row by row from xlsx
+        // Simple approach: read as text if possible, otherwise show instructions
+        showToast('For best results, save Excel as CSV and re-import.');
+        // Still try basic text parse
+        try {
+          const text = new TextDecoder('utf-8').decode(new Uint8Array(e.target.result));
+          parseXLSXBasic(text);
+        } catch(err) { showToast('Please export your Excel file as CSV first.'); }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    this.value = '';
+  });
+}
+
+function parseCSVToCatalogue(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length < 2) return showToast('CSV appears empty');
+
+  const headers = lines[0].split(',').map(h => h.replace(/"/g,'').trim().toLowerCase());
+  const catIdx = headers.findIndex(h => h.includes('category'));
+  const subIdx = headers.findIndex(h => h.includes('sub') || h.includes('group'));
+  const prodIdx = headers.findIndex(h => h.includes('product') || h.includes('name') || h.includes('item'));
+
+  if (catIdx === -1 || prodIdx === -1) {
+    return showToast('Could not detect columns. Headers needed: Category, Subcategory, Product');
+  }
+
+  const newCats = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(',').map(c => c.replace(/"/g,'').trim());
+    const catName = cols[catIdx] || '';
+    const subName = subIdx > -1 ? (cols[subIdx] || 'General') : 'General';
+    const prodName = cols[prodIdx] || '';
+    if (!catName || !prodName) continue;
+
+    let cat = newCats.find(c => c.name.toLowerCase() === catName.toLowerCase());
+    if (!cat) {
+      cat = { id: 'cat-imp-' + Date.now() + Math.random(), name: catName, emoji: '📦', img: '', subcategories: [] };
+      newCats.push(cat);
+    }
+    let sub = cat.subcategories.find(s => s.name.toLowerCase() === subName.toLowerCase());
+    if (!sub) {
+      sub = { id: 'sub-imp-' + Date.now() + Math.random(), name: subName, img: '', products: [] };
+      cat.subcategories.push(sub);
+    }
+    if (!sub.products.includes(prodName)) sub.products.push(prodName);
+  }
+
+  if (newCats.length === 0) return showToast('No valid data found in CSV');
+  catalogue = [...catalogue, ...newCats];
+  saveToStorage(); renderCatalogue(); renderFilterChips(); renderHomeCats();
+  showToast(`Imported ${newCats.length} categories from CSV`);
+}
+
+function parseXLSXBasic(text) {
+  // Very basic: look for readable strings
+  showToast('XLSX parsing limited. Please export as CSV for full import.');
+}
+
+// ============================================================
+//  CONTACT DATA
+// ============================================================
+function gatherContactData() {
+  const data = {};
+  document.querySelectorAll('[data-contact]').forEach(el => {
+    data[el.dataset.contact] = el.innerHTML;
+  });
+  return data;
+}
+
+function applyContactData(data) {
+  Object.entries(data).forEach(([key, val]) => {
+    const el = document.querySelector(`[data-contact="${key}"]`);
+    if (el) el.innerHTML = val;
+  });
+}
+
+// ============================================================
+//  RESET
+// ============================================================
+function resetAllData() {
+  if (!confirm('Reset everything to default? This cannot be undone.')) return;
+  localStorage.removeItem('mannat_catalogue');
+  localStorage.removeItem('mannat_settings');
+  location.reload();
+}
+
+// ============================================================
+//  MODAL
+// ============================================================
+function openModal(title, bodyHTML, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  const confirmBtn = document.getElementById('modal-confirm-btn');
+  confirmBtn.onclick = onConfirm;
+
+  // Focus first input
+  setTimeout(() => {
+    const first = overlay.querySelector('input, textarea');
+    if (first) first.focus();
+  }, 50);
+
+  // Enter to confirm
+  overlay.onkeydown = e => {
+    if (e.key === 'Enter') onConfirm();
+    if (e.key === 'Escape') closeModal();
+  };
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ============================================================
+//  TOAST
+// ============================================================
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ============================================================
+//  KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); if (settingsOpen) { toggleSettings(); } }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'e') { e.preventDefault(); toggleEditMode(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'f') { e.preventDefault(); document.getElementById('search-input-nav').focus(); }
+});
+
+// ============================================================
+//  INITIAL FILTER BAR VISIBILITY
+// ============================================================
+document.getElementById('filter-bar').style.display = 'none';
+</script>
+</body>
+</html>
